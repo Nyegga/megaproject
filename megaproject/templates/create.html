@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Content</title></head>
+<body>
+  <h2>Create Content</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Choose Type:</label>
+    <select name="type" required>
+      <option value="images">Image</option>
+      <option value="audio">Audio</option>
+      <option value="video">Video</option>
+      <option value="text">Text</option>
+    </select><br><br>
+
+    <label>Caption:</label><br>
+    <input type="text" name="caption" required><br><br>
+
+    <label>Upload File:</label><br>
+    <input type="file" name="file" required><br><br>
+
+    <button type="submit">Upload</button>
+  </form>
+  <a href="/home">Back</a>
+</body>
+</html>

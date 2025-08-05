@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ username }}'s Profile</title></head>
+<body>
+  <h2>{{ username }}'s Profile</h2>
+
+  {% if username != session['username'] %}
+    <form action="/follow/{{ username }}">
+      <button type="submit">Follow</button>
+    </form>
+  {% endif %}
+
+  <h3>Content:</h3>
+  {% for post in posts %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
+      <p><strong>Type:</strong> {{ post[2] }}</p>
+      <p><strong>Caption:</strong> {{ post[4] }}</p>
+
+      {% if post[2] == 'images' %}
+        <img src="/{{ post[3] }}" width="300">
+      {% elif post[2] == 'audio' %}
+        <audio controls><source src="/{{ post[3] }}"></audio>
+      {% elif post[2] == 'video' %}
+        <video controls width="300"><source src="/{{ post[3] }}"></video>
+      {% elif post[2] == 'text' %}
+        <iframe src="/{{ post[3] }}" width="300" height="200"></iframe>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <a href="/home">Back</a>
+</body>
+</html>

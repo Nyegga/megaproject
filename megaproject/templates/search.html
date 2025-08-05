@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Search Users</title></head>
+<body>
+  <h2>Search for Users</h2>
+  <form method="POST">
+    <input type="text" name="search" placeholder="Search username" />
+    <button type="submit">Search</button>
+  </form>
+  {% for user in results %}
+    <p><a href="/profile/{{ user[0] }}">{{ user[0] }}</a></p>
+  {% endfor %}
+  <a href="/home">Back</a>
+</body>
+</html>

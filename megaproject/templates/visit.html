@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Explore</title></head>
+<body>
+  <h2>All Content</h2>
+
+  {% for post in posts %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
+      <p><strong>User:</strong> <a href="/profile/{{ post[1] }}">{{ post[1] }}</a></p>
+      <p><strong>Type:</strong> {{ post[2] }}</p>
+      <p><strong>Caption:</strong> {{ post[4] }}</p>
+
+      {% if post[2] == 'images' %}
+        <img src="/{{ post[3] }}" width="300">
+      {% elif post[2] == 'audio' %}
+        <audio controls><source src="/{{ post[3] }}"></audio>
+      {% elif post[2] == 'video' %}
+        <video controls width="300"><source src="/{{ post[3] }}"></video>
+      {% elif post[2] == 'text' %}
+        <iframe src="/{{ post[3] }}" width="300" height="200"></iframe>
+      {% endif %}
+
+      <p>❤️ Likes: {{ post[5] }}</p>
+      <a href="/like/{{ post[0] }}">Like</a> |
+      <a href="/save/{{ post[0] }}">Save</a>
+    </div>
+  {% endfor %}
+
+  <a href="/home">Back</a>
+</body>
+</html>
